@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Waris (Faraid) - PESANTREN AI</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f0;color:#222;line-height:1.7}
+header{background:#E65100;color:#fff;text-align:center;padding:20px 14px}
+header h1{margin:0;font-size:26px}
+header p{margin:6px 0 0;font-size:14px}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.btn-kembali{display:block;width:100%;padding:13px;margin:12px 0;border-radius:10px;background:#0B5E3F;color:#fff;font-size:15px;font-weight:800;text-align:center;text-decoration:none}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid #bbb;border-radius:10px;font-size:16px}
+button{width:100%;padding:14px;margin:16px 0;border:none;border-radius:10px;background:#E65100;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+#hasil{background:#FFF8DC;border:1px solid #C9A227;border-radius:10px;padding:14px;margin-top:12px}
+footer{background:#0B5E3F;color:#fff;text-align:center;padding:20px 14px;margin-top:20px}
+footer .wrap{padding:0}
+footer .btn-kembali{background:#C9A227;color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Kalkulator Waris (Faraid)</h1>
+<p>Layanan Ummat - PESANTREN AI</p>
+</header>
+
+<div class="wrap">
+
+<a class="btn-kembali" href="https://pesantren-ai.github.io/">&#8592; Kembali ke Menu Utama</a>
+
+<div class="card">
+<!-- ===== ISI KALKULATOR WARIS : BISA DIEDIT / DITEMPEL MULAI DI SINI ===== -->
+
+<h2>Hitung Waris Sederhana</h2>
+<p>Isi harta bersih setelah biaya jenazah, hutang, dan wasiat (maksimal 1/3).</p>
+
+<label>Harta Bersih (Rp)</label>
+<input type="number" id="harta" placeholder="Contoh: 120000000">
+
+<label>Pasangan yang Hidup</label>
+<select id="pasangan">
+<option value="tidak">Tidak ada</option>
+<option value="suami">Suami</option>
+<option value="istri">Istri</option>
+</select>
+
+<label>Ayah Masih Hidup?</label>
+<select id="ayah"><option value="0">Tidak</option><option value="1">Ya</option></select>
+
+<label>Ibu Masih Hidup?</label>
+<select id="ibu"><option value="0">Tidak</option><option value="1">Ya</option></select>
+
+<label>Jumlah Anak Laki-laki</label>
+<input type="number" id="laki" value="0" min="0">
+
+<label>Jumlah Anak Perempuan</label>
+<input type="number" id="perempuan" value="0" min="0">
+
+<button onclick="hitung()">Hitung Waris</button>
+
+<div id="hasil">Hasil akan tampil di sini.</div>
+
+<p style="font-size:13px">
+Catatan: Ini hitungan sederhana untuk suami/istri, ayah, ibu, anak laki-laki,
+dan anak perempuan. Untuk kasus lain seperti saudara, kakek, nenek, cucu,
+atau wasiat khusus, mohon tanya kepada guru / ahli faraid.
+</p>
+
+<!-- ===== BATAS ISI EDIT / TEMPEL ===== -->
+</div>
+
+</div>
+
+<footer>
+<div class="wrap">
+<b>PESANTREN AI</b><br>
+Program Akhirat Gratis untuk Ummat
+<a class="btn-kembali" href="https://pesantren-ai.github.io/">&#8592; Kembali ke Menu Utama</a>
+</div>
+</footer>
+
+<script>
+function rupiah(n){return 'Rp ' + Math.round(n).toLocaleString('id-ID');}
+function hitung(){
+var harta=Number(document.getElementById('harta').value)||0;
+var pasangan=document.getElementById('pasangan').value;
+var ayah=Number(document.getElementById('ayah').value);
+var ibu=Number(document.getElementById('ibu').value);
+var laki=Number(document.getElementById('laki').value)||0;
+var perempuan=Number(document.getElementById('perempuan').value)||0;
+var adaAnak=(laki+perempuan)>0;
+var sisa=harta, teks='';
+if(harta<=0){document.getElementById('hasil').innerHTML='Isi dulu harta bersihnya.';return;}
+if(pasangan=='suami'){var b=harta*(adaAnak?1/4:1/2);teks+='Suami: '+(adaAnak?'1/4':'1/2')+' = <b>'+rupiah(b)+'</b><br>';sisa-=b;}
+if(pasangan=='istri'){var b=harta*(adaAnak?1/8:1/4);teks+='Istri: '+(adaAnak?'1/8':'1/4')+' = <b>'+rupiah(b)+'</b><br>';sisa-=b;}
+if(ibu){var b=harta*(adaAnak?1/6:1/3);teks+='Ibu: '+(adaAnak?'1/6':'1/3')+' = <b>'+rupiah(b)+'</b><br>';sisa-=b;}
+if(ayah && adaAnak){var b=harta*1/6;teks+='Ayah: 1/6 = <b>'+rupiah(b)+'</b><br>';sisa-=b;}
+if(adaAnak){
+  var bagian=laki*2+perempuan;
+  if(laki>0)teks+='Tiap Anak Laki-laki: <b>'+rupiah(sisa*2/bagian)+'</b><br>';
+  if(perempuan>0)teks+='Tiap Anak Perempuan: <b>'+rupiah(sisa/bagian)+'</b><br>';
+  sisa=0;
+}else if(ayah){
+  teks+='Ayah (sisa): <b>'+rupiah(sisa)+'</b><br>';sisa=0;
+}
+if(sisa>0)teks+='Sisa belum terbagi: <b>'+rupiah(sisa)+'</b> (perlu ahli faraid)<br>';
+document.getElementById('hasil').innerHTML=teks;
+}
+</script>
+</body>
+</html>

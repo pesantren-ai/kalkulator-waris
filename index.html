@@ -94,7 +94,7 @@ button{width:100%;padding:14px;margin-top:16px;border:none;border-radius:12px;ba
 <div class="card">
 <h3>2. HASIL HITUNG LENGKAP + DALIL + KESIMPULAN</h3>
 <div class="glosarium">
-<div class="glosarium-judul">📖 GLOSARIUM ISTILAH (Agar Mudah Dipahami Ummat)</div>
+<div class="glosarium-judul">📖 GLOSARIUM ISTILAH</div>
 <div class="glos-item g-hijau"><div class="glos-istilah">FURUDH</div><div class="glos-arti">Bagian pasti yang sudah ditentukan Al-Quran/Hadits (contoh: 1/2, 1/4, 1/6). Tidak bisa ditambah/kurang.</div></div>
 <div class="glos-item g-biru"><div class="glos-istilah">ASHABAH</div><div class="glos-arti">Ahli waris yang mengambil sisa harta setelah Furudh dibagi. Jika tak ada sisa, tidak dapat. Contoh: Anak Laki-laki.</div></div>
 <div class="glos-item g-biru"><div class="glos-istilah">ASHABAH BIL GHAIR</div><div class="glos-arti">Perempuan yang jadi Ashabah karena bersama laki-laki (Anak Pr bersama Anak Lk, 2:1).</div></div>
@@ -110,6 +110,21 @@ button{width:100%;padding:14px;margin-top:16px;border:none;border-radius:12px;ba
 <div id="kesimpulan"></div>
 </div>
 </div>
+
+<div class="container" style="grid-template-columns:1fr"><div class="card">
+<h3>3. PUSTAKA INTI DALIL KITAB AL-UMM (Tanpa Sanad, Untuk Penelitian Ahli Ilmu)</h3>
+<div class="glosarium"><div class="glosarium-judul">Catatan Amanah Ilmiah</div>
+<div class="glos-item g-emas"><div class="glos-istilah">SUMBER</div><div class="glos-arti">Semua inti dalil di bawah merujuk ke data Kitab Al-Umm Kitab al-Faraidh yang dikirim penyusun. Sanad sengaja tidak ditulis, cukup inti matan dan nama babnya agar mudah diteliti kembali ke kitab aslinya.</div></div>
+<div class="glos-item g-merah"><div class="glos-istilah">YANG TIDAK ADA</div><div class="glos-arti">Dalil yang tidak ditemukan rinci dalam potongan data ini diberi label jujur di hasil hitung, tidak diklaim dari potongan ini.</div></div>
+</div>
+<div id="pustakaDalil"></div>
+</div></div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var el=document.getElementById('pustakaDalil'); if(!el||typeof DB==='undefined')return;
+ el.innerHTML=Object.values(DB).map(function(d){return dalilBox(d)}).join('');
+});
+</script>
 <footer style="text-align:center;padding:26px 14px;border-top:2px solid rgba(255,215,0,.2)">
 <div style="color:#FFD700;font-weight:800">KOREKSI & MASUKAN</div>
 <div>Kang Badar</div>
@@ -128,15 +143,27 @@ ibu2:{judul:"Ibu 1/6",arab:"فَإِنْ كَانَ لَهُ إِخْوَةٌ ف
 ayah:{judul:"Ayah",arab:"وَلِأَبَوَيْهِ لِكُلِّ وَاحِدٍ السُّدُسُ",dalil:"An-Nisa 11 - Qaul Zaid",arti:"Ayah 1/6 jika ada anak, ashabah jika tak ada, 1/6+sisa jika ada anak pr.",sumber:"Al-Umm"},
 anakPr:{judul:"Anak Pr",arab:"فَلَهَا نِصْفُ مَا تَرَكَ - فَلَهُنَّ ثُلُثَا مَا تَرَكَ",dalil:"Qiyas saudari + ijma'",arti:"Anak Pr 1 org 1/2, 2+ org 2/3.",sumber:"Al-Umm"},
 anakLk:{judul:"Anak Lk",arab:"لِلذَّكَرِ مِثْلُ حَظِّ الْأُنْثَيَيْنِ",dalil:"An-Nisa 11",arti:"Anak Lk ashabah, 2:1 dengan Pr.",sumber:"Al-Umm"},
-cucu:{judul:"Cucu dari Anak Lk",arab:"ابن الابن كالابن - بنت الابن تأخذ السدس تكملة الثلثين",dalil:"Ibnul Ibn menggantikan Ibn jika Ibn tidak ada. Bintul Ibn 1/2 jika sendiri, 2/3 jika 2+, 1/6 takmilah jika bersama 1 anak Pr.",arti:"Cucu pengganti anak jika anak tidak ada.",sumber:"Al-Umm - Ijma' & Qaul Zaid"},
+cucu:{judul:"Cucu dari Anak Lk",arab:"ابن الابن كالابن - بنت الابن تأخذ السدس تكملة الثلثين",dalil:"Ibnul Ibn menggantikan Ibn jika Ibn tidak ada. Bintul Ibn 1/2 jika sendiri, 2/3 jika 2+, 1/6 takmilah jika bersama 1 anak Pr.",arti:"Cucu pengganti anak jika anak tidak ada.",sumber:"Tidak ditemukan rinci dalam potongan Al-Umm data ini - masyhur qaul Zaid, perlu diteliti ke bab lain Al-Umm"},
 kakek:{judul:"Kakek Jadd Sahih",arab:"الجد مع الإخوة كأخ - قاسمهم ما كانت المقاسمة خيرا له من الثلث - قول زيد",dalil:"(قال الشافعي): وقلنا إذا ورث الجد مع الإخوة قاسمهم ما كانت المقاسمة خيرا له من الثلث، فإذا كان الثلث خيرا له أعطيه، وهذا قول زيد بن ثابت وعنه قبلنا أكثر الفرائض. روي عن عمر وعثمان مثل قول زيد.",arti:"Kakek tidak menghijab saudara total (beda qaul Abu Bakar), tapi muqasamah, minimal 1/3 atau 1/6. Qaul Zaid yang diambil Syafi'i.",sumber:"Al-Umm Bab Miras Jadd"},
-nenek:{judul:"Nenek",arab:"السدس للجدة",dalil:"Nenek 1/6, ibu hijab semua nenek, ayah hijab nenek dari ayah.",arti:"Nenek 1/6 berbagi jika 2 nenek.",sumber:"Al-Umm Sunnah"},
+nenek:{judul:"Nenek",arab:"السدس للجدة",dalil:"Nenek 1/6, ibu hijab semua nenek, ayah hijab nenek dari ayah.",arti:"Nenek 1/6 berbagi jika 2 nenek.",sumber:"Tidak ditemukan rinci dalam potongan Al-Umm data ini - perlu diteliti ke bab lain Al-Umm"},
 sdr:{judul:"Saudara",arab:"إِنِ امْرُؤٌ هَلَكَ لَيْسَ لَهُ وَلَدٌ وَلَهُ أُخْتٌ - Kalalah",dalil:"An-Nisa 176 & 12",arti:"Saudara jadi ashabah jika tak ada anak lk, ayah, kakek.",sumber:"Al-Umm"},
 sdrIbu:{judul:"Saudara Seibu",arab:"وَإِنْ كَانَ رَجُلٌ يُورَثُ كَلَالَةً وَلَهُ أَخٌ أَوْ أُخْتٌ فَلِكُلِّ وَاحِدٍ السُّدُسُ فَإِنْ كَانُوا أَكْثَرَ فَهُمْ شُرَكَاءُ فِي الثُّلُثِ",dalil:"An-Nisa 12 - Seibu 1/6 sendiri, 1/3 jika 2+ rata lk=pr",arti:"Seibu 1/6 atau 1/3 rata, hijab oleh anak/cucu/ayah/kakek.",sumber:"Al-Umm"},
 paman:{judul:"Ashabah - Paman/Keponakan/Sepupu",arab:"العصبة - أولى رجل ذكر",dalil:"Urutan: anak, cucu, ayah, kakek, sdr kandung, sdr seayah, keponakan kandung, keponakan seayah, paman kandung, paman seayah, sepupu kandung, sepupu seayah, mu'tiq",arti:"Ashabah bin nafsi mengambil sisa, yang dekat hijab yang jauh.",sumber:"Al-Umm Bab Wala'"},
 wala:{judul:"Wala' - Mu'tiq",arab:"إنما الولاء لمن أعتق - الولاء لحمة كلحمة النسب",dalil:"Jika tidak ada nasab, waris untuk mu'tiq yang memerdekakan.",arti:"Majikan yang memerdekakan dapat waris jika mayit bekas budaknya tak ada ahli nasab.",sumber:"Al-Umm Bab Mawarits"},
 radd:{judul:"Bathilnya Radd",arab:"لا يجوز رد المواريث - فَهَذِهِ الْآيُ تَدُلُّ عَلَى أَنَّ اللَّهَ انْتَهَى بِمَنْ سَمَّى لَهُ فَرِيضَةً إِلَى شَيْءٍ",dalil:"(قال الشافعي): لا يجوز رد المواريث. Jika sisa: ashabah -> mawali -> Baitul Mal, bukan dikembalikan ke furudh.",arti:"Radd bathil, sisa ke Baitul Mal.",sumber:"Al-Umm Bab Radd"},
 aul:{judul:"'Aul",arab:"العول - قول زيد",dalil:"Jika furudh >1, di-'Aul proporsional.",arti:"'Aul jika total melebihi 1.",sumber:"Al-Umm"}
+, khilafMilal:{judul:"Khilaf Miras Ahlil Milal - Murtad",arab:"لا يرث المسلم الكافر، ولا الكافر المسلم - المرتد كافر داخل في جملة الكافرين",dalil:"Inti Al-Umm: Murtad adalah kafir, masuk dalam keumuman hadits, maka Muslim tidak mewarisinya dan ia tidak mewarisi Muslim. Tidak dikecualikan dari kafir.",arti:"Murtad tidak diwarisi ahli waris Muslim, dan tidak mewarisi mereka.",sumber:"Al-Umm - Bab al-Khilaf fi Mirats Ahlil Milal / Mirats al-Murtad (data Kang)"},
+mafqud:{judul:"Tidak Diwarisi Kecuali Setelah Mati - Mafqud",arab:"لا يورث أحد حتى يموت - لا يقسم ماله حتى يعلم يقين وفاته",dalil:"Inti Al-Umm: Seseorang tidak menjadi muwarrats kecuali mati. Harta mafqud tidak dibagi sampai yakin wafatnya. Istri mafqud menurut Umar dan Utsman menunggu 4 tahun lalu iddah 4 bulan 10 hari, itu soal mudharat istri, bukan menghukumi hartanya.",arti:"Orang hilang hartanya ditahan, tidak dibagi sebagai waris sebelum yakin mati.",sumber:"Al-Umm - Bab Man Qala La Yurats Ahad Hatta Yamut (data Kang)"},
+murtadHidup:{judul:"Murtad Lari ke Darul Harbi Bukan Mati",arab:"الدار لا تميت أحدا ولا تحييه، فهو حي حيث كان حيا وميت حيث كان ميتا",dalil:"Inti Al-Umm: Murtad yang lari ke darul harbi tidak dihukumi mati, hartanya ditahan. Jika mati di atas riddah menjadi fai', jika kembali Islam hartanya dikembalikan.",arti:"Hidup tidak boleh dihukumi mati untuk membagi warisnya.",sumber:"Al-Umm - Bab Man Qala La Yurats / Mirats al-Murtad (data Kang)"},
+walaLengkap:{judul:"Wala' Hanya Untuk Mu'tiq",arab:"إنما الولاء لمن أعتق - الولاء لحمة كلحمة النسب لا يباع ولا يوهب",dalil:"Inti Al-Umm: Wala' hanya tetap dengan sebab terdahulu yaitu i'taq, seperti nasab dengan kelahiran. Tidak boleh dijual, dihibahkan, dipindah dengan ridha. Islam di tangan seseorang tidak menimbulkan wala'.",arti:"Yang memerdekakan saja yang punya wala', tidak bisa dialihkan.",sumber:"Al-Umm - Bab al-Mawarits / Wala' (data Kang)"},
+saibah:{judul:"Saibah",arab:"ما جعل الله من بحيرة ولا سائبة ولا وصيلة ولا حام",dalil:"Inti Al-Umm: Syarat saibah bathil. Orang yang dimerdekakan sebagai saibah tetap wala'nya untuk yang memerdekakan, seperti mu'taq lainnya.",arti:"Merdeka saibah tidak memutus wala' dari mu'tiq.",sumber:"Al-Umm - Bab al-Mawarits / Saibah (data Kang)"},
+walaKafir:{judul:"Kafir Memerdekakan Muslim",arab:"النصراني يعتق العبد المسلم فولاؤه للذي أعتقه ولا يرثه ما دام كافرا",dalil:"Inti Al-Umm: Wala' tetap untuk mu'tiq kafir, tapi ia tidak mewarisi selama kafir. Jika ia masuk Islam ia mewarisi, jika tidak, kerabat Muslimnya yang mewarisi dengan sebab wala' itu.",arti:"Wala' tidak putus karena beda agama, warisnya yang terhalang.",sumber:"Al-Umm - Bab al-Mawarits (data Kang)"},
+tanpaWala:{judul:"Tidak Ada Nasab dan Wala'",arab:"من مات ولا ولاء له فميراثه للمسلمين لا بأنهم مواليه",dalil:"Inti Al-Umm: Harta orang yang tidak ada nasab dan wala' diserahkan kepada Muslimin, bukan sebagai miras wala', tapi sebagai harta yang tidak ada pemiliknya yang diketahui.",arti:"Ke Baitul Mal / jamaah Muslimin, bukan karena mereka mawali.",sumber:"Al-Umm - Bab al-Mawarits (data Kang)"},
+waladMulaanah:{judul:"Walad Mula'anah dan Walad Zina",arab:"ورثت أمه حقها وإخوته لأمه حقوقهم، وما بقي لموالي أمه إن كانت مولاة، وإلا لجماعة المسلمين",dalil:"Inti Al-Umm: Ibu dapat haknya, saudara seibu dapat haknya. Sisa untuk mawali ibu jika ibu mawlah 'ataqah, jika ibu Arabiyah / tidak ada wala' maka sisa untuk jamaah Muslimin, bukan untuk 'ashabah ibu.",arti:"Paman dari ibu bukan 'ashabah bagi anak mula'anah/zina.",sumber:"Al-Umm - Mirats Walad al-Mula'anah (data Kang)"},
+majus:{judul:"Miras Majus - Dua Sebab",arab:"نظرنا إلى أعظم السببين فورثناها به وألغينا الآخر",dalil:"Inti Al-Umm: Jika perempuan menjadi ibu sekaligus saudari, ia diwarisi dengan sebab yang paling besar / paling tetap saja, sebab lain gugur. Satu badan tidak dihukumi dua badan.",arti:"Tidak dapat dua bagian sekaligus dari dua sebab majusi.",sumber:"Al-Umm - Mirats al-Majus (data Kang)"},
+musyarakah:{judul:"Musyarakah / Himariyah",arab:"زوج وأم وأخوان لأب وأم وأخوان لأم فللزوج النصف وللأم السدس وللأخوين من الأم الثلث ويشركهم بنو الأب والأم",dalil:"Inti Al-Umm: Suami 1/2, ibu 1/6, saudara seibu 1/3, saudara kandung ikut berserikat dalam 1/3 itu karena ayah gugur hukumnya sehingga mereka sama-sama anak ibu.",arti:"Saudara kandung tidak gugur dalam musyarakah, ikut berbagi 1/3.",sumber:"Al-Umm - Mirats al-Musyarakah (data Kang)"},
+khilafRadd:{judul:"Khilaf Radd",arab:"انتهى الله بمن سمى له فريضة إلى شيء فلا يزاد ولا ينقص - لا يجوز رد المواريث",dalil:"Inti Al-Umm: Allah membatasi ahli furudh pada bagiannya. Saudari sendiri 1/2, sisa untuk 'ashabah, jika tidak ada untuk mawali, jika tidak ada untuk jamaah Muslimin. Tidak ditambah melebihi furudhnya.",arti:"Radd bathil, sisa bukan dikembalikan ke ahli furudh.",sumber:"Al-Umm - Bab Radd al-Mawarits wa Khilafih (data Kang)"}
+
 };
 function rp(x){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Math.round(x||0));}
 function pct(b){return (b*100).toFixed(2).replace('.00','')+'%';}
